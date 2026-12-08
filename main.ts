@@ -36,6 +36,10 @@ const GATE: Array<[string, (text: string) => boolean]> = [
   ["self-verification-plus-proof", (t) =>
     /verify it yourself/i.test(t) && /show proof/i.test(t)],
   ["not-shipped-on-failure", (t) => /NOT shipped/i.test(t)],
+  ["commands-placeholder", (t) => /\[COMMANDS/.test(t)],
+  ["four-gates-green", (t) =>
+    /tsc --noEmit && lint && test && build/.test(t) &&
+    /all four are green/i.test(t)],
   ["adaptable-placeholders", (t) =>
     (t.match(/\[[A-Z]+/g) ?? []).length >= 4],
   ["variants", (t) => /STRICTEST/.test(t) && /FASTEST/.test(t)],
